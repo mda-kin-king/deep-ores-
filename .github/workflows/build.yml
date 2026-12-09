@@ -24,8 +24,12 @@ jobs:
         with:
           gradle-version: '9.6.0'
 
-      - name: Build Mod JAR
-        run: gradle build
+      - name: Find Project Directory and Build
+        run: |
+          PROJECT_DIR=$(dirname $(find . -name "build.gradle" | head -n 1))
+          echo "Found Gradle project in: $PROJECT_DIR"
+          cd "$PROJECT_DIR"
+          gradle build --no-daemon --stacktrace
         env:
           JAVA_TOOL_OPTIONS: "-Xmx4g"
 
@@ -34,5 +38,5 @@ jobs:
         with:
           name: deep-ores-mod
           path: |
-            build/libs/*.jar
-            !build/libs/*-sources.jar
+            **/build/libs/*.jar
+            !**/build/libs/*-sources.jar
